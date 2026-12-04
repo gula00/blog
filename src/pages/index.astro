@@ -23,6 +23,32 @@ const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
+const resourceSections = [
+  {
+    headingId: "simulation-docs-heading",
+    title: t.home.simulationDocs,
+    links: [
+      {
+        name: "Genesis World",
+        url: "https://genesis-world.readthedocs.io/en/latest/",
+      },
+      { name: "MuJoCo", url: "https://mujoco.readthedocs.io/en/stable/" },
+      {
+        name: "NVIDIA Isaac Sim",
+        url: "https://docs.isaacsim.omniverse.nvidia.com/latest/",
+      },
+    ],
+  },
+  {
+    headingId: "coding-practice-heading",
+    title: t.home.codingPractice,
+    links: [
+      { name: "TensorTonic", url: "https://www.tensortonic.com/" },
+      { name: "TrenTorch", url: "https://trentorch.com/" },
+      { name: "LeetGPU", url: "https://leetgpu.com/" },
+    ],
+  },
+];
 ---
 
 <Layout>
@@ -64,6 +90,28 @@ const homePath = getRelativeLocaleUrl(locale, "");
         )
       }
     </section>
+
+    {
+      resourceSections.map(({ headingId, title, links }) => (
+        <section
+          aria-labelledby={headingId}
+          class="border-border border-b pt-12 pb-6"
+        >
+          <h2 id={headingId} class="text-2xl font-semibold tracking-wide">
+            {title}
+          </h2>
+          <ul class="mt-4 list-disc space-y-2 ps-5">
+            {links.map(({ name, url }) => (
+              <li>
+                <a href={url} class="text-accent underline underline-offset-4">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
 
     {
       featuredPosts.length > 0 && (

@@ -29,6 +29,8 @@ export default {
   },
   home: {
     socialLinks: "Social Links",
+    simulationDocs: "Simulation Documentation",
+    codingPractice: "Coding Practice",
     featured: "Featured",
     recentPosts: "Recent Posts",
     allPosts: "All Posts",

@@ -27,6 +27,8 @@ export interface UIStrings {
   };
   home: {
     socialLinks: string;
+    simulationDocs: string;
+    codingPractice: string;
     featured: string;
     recentPosts: string;
     allPosts: string;

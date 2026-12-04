@@ -29,6 +29,8 @@ export default {
   },
   home: {
     socialLinks: "社交链接",
+    simulationDocs: "仿真平台文档",
+    codingPractice: "编程练习",
     featured: "精选文章",
     recentPosts: "最新文章",
     allPosts: "全部文章",
