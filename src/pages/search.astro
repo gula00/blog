@@ -77,6 +77,7 @@ const t = useTranslations(locale);
       const search = new PagefindUI({
         element: "#pagefind-search",
         bundlePath,
+        baseUrl: import.meta.env.BASE_URL,
         showImages: false,
         showSubResults: true,
         processTerm: function (term: string) {

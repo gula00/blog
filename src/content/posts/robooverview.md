@@ -1,6 +1,6 @@
 ---
 title: "RoboOverview"
-description: "机器人三维重建、Real2Sim、实时点云与多模态训练的技术笔记。"
+description: "关于数据和技术路线的探讨"
 pubDatetime: 2026-12-04T00:00:00+08:00
 featured: true
 tags:
