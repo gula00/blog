@@ -1,0 +1,48 @@
+name: Deploy RoboBlog
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robo-blog-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Deploy static site to tenc
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.ROBOBLOG_DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: 43.143.220.213
+          DEPLOY_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICPrNI8IGzKcvOSyQOXRzslkAF9ADnnwXkLGyKwIXbKj
+        run: |
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$ssh_dir/deploy_key"
+          printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_HOST_KEY" > "$ssh_dir/known_hosts"
+          tar -czf "$ssh_dir/site.tar.gz" -C dist .
+          ssh -i "$ssh_dir/deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -o ConnectTimeout=15 "roboblog-deploy@$DEPLOY_HOST" "deploy $GITHUB_SHA" \
+            < "$ssh_dir/site.tar.gz"
+          curl --fail --silent --show-error --retry 3 --max-time 20 \
+            https://anu.ski/blog/posts/ -o /dev/null
