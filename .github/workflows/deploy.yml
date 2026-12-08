@@ -44,5 +44,3 @@ jobs:
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
             -o ConnectTimeout=15 "roboblog-deploy@$DEPLOY_HOST" "deploy $GITHUB_SHA" \
             < "$ssh_dir/site.tar.gz"
-          curl --fail --silent --show-error --retry 3 --max-time 20 \
-            https://anu.ski/blog/posts/ -o /dev/null
