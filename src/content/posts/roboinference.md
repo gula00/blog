@@ -44,4 +44,4 @@ https://newsletter.semianalysis.com/p/a-brain-too-big-to-carry-on-device
 
 https://github.com/pollen-robotics/microduck
 
-注：我买了 semianalysis 的订阅，可以联系我看
+注：我买了 semianalysis 的订阅，想看跟我说

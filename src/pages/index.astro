@@ -103,7 +103,12 @@ const resourceSections = [
           <ul class="mt-4 list-disc space-y-2 ps-5">
             {links.map(({ name, url }) => (
               <li>
-                <a href={url} class="text-accent underline underline-offset-4">
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-accent underline underline-offset-4"
+                >
                   {name}
                 </a>
               </li>
